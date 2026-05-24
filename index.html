@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <style>
+        body { background-color: #FFD700; font-family: sans-serif; text-align: center; }
+        .container { width: 80%; margin: auto; padding: 20px; }
+        h1 { font-size: 50px; color: #333; }
+        
+        /* القوانين المتحركة */
+        .marquee { background: #fff; padding: 15px; border-radius: 10px; overflow: hidden; font-weight: bold; }
+        
+        /* الأزرار */
+        .btn { padding: 15px 30px; margin: 10px; border: none; cursor: pointer; font-size: 18px; border-radius: 5px; color: white; }
+        .btn-royal { background: #0056b3; }
+        .btn-circular { background: #6c757d; }
+        .btn-staff { background: #dc3545; }
+        .btn-task { background: #28a745; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏛️ مجلس الوزراء بدولة SM</h1>
+
+    <div class="marquee">
+        <marquee>قوانين مجلس الوزراء: 1- يمنع اتخاذ قرار من نفسك | 2- يجب الالتزام بالاحترام | 3- يجب عليك مراجعة جميع قرار يصدر | 4- يجب استشارة الاخرين بكل شيء يحدث | 5- يمنع حذف شيء دون علم الرئيس</marquee>
+    </div>
+
+    <br>
+    <button class="btn btn-royal" onclick="showInput('بيان ملكي')">بيان ملكي</button>
+    <button class="btn btn-circular" onclick="showInput('تعميمات المجلس')">تعميمات المجلس</button>
+    <button class="btn btn-staff" onclick="showInput('تعيينات وإعفاء')">تعيينات وإعفاء</button>
+    <button class="btn btn-task" onclick="showInput('مهام الوزراء')">مهام الوزراء</button>
+</div>
+
+<script>
+    function showInput(type) {
+        let input = prompt("أدخل تفاصيل " + type + " واسم حسابك ديسكورد:");
+        if (input) {
+            alert("تم الإرسال: ستتم المناقشة ليتم الاعتماد.");
+            // هنا يتم الربط بـ Webhook باستخدام fetch
+            fetch("https://discord.com/api/webhooks/1507939153189539940/i510bI6R-qSLeF7Bg7YnhCyyF9LmeLGCrOv-CTreIxmCwxa3oGV7Ie3ezQPCEXfj0F79", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ content: "طلب جديد (" + type + "): " + input })
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
